@@ -48,13 +48,6 @@ void postOrder(Node* root)
     }
 }
 
-int nodeCount(Node* root)
-{
-    if (root == nullptr) { return 0; }
-    return 1 + nodeCount(root->left) + nodeCount(root->right);
-}
-
-
 void BFSorder(Node* root)
 {
     if (root == NULL) return;
@@ -74,6 +67,12 @@ void BFSorder(Node* root)
             if (cur->right) q.push(cur->right);
         }
     }
+}
+
+int nodeCount(Node* root)
+{
+    if (root == nullptr) { return 0; }
+    return 1 + nodeCount(root->left) + nodeCount(root->right);
 }
 
 int main()
@@ -99,12 +98,12 @@ int main()
     inOrder(root);
     cout << endl;
 
-    cout << "The number of nodes is: " << nodeCount(root);
-    cout << endl;
-
     cout << "BFS order: ";
     BFSorder(root);
     cout << endl;
 
+    cout << "The number of nodes is: " << nodeCount(root);
+    cout << endl;
+    
     return 0;
 }
